@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anatomy & Physiology Practice Exam</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #3498db;
+            --correct-color: #27ae60;
+            --incorrect-color: #c0392b;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #ddd;
+        }
+
+        h1 {
+            color: var(--primary-color);
+        }
+
+        .citation-note {
+            font-size: 0.85em;
+            color: #666;
+            margin-top: -10px;
+        }
+
+        .quiz-card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 25px;
+            margin-bottom: 30px;
+            transition: transform 0.2s ease;
+        }
+
+        .question-text {
+            font-weight: 600;
+            font-size: 1.1em;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .options-list {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .option-item {
+            background-color: #f9f9f9;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .option-item:hover {
+            border-color: var(--accent-color);
+            background-color: #ebf5fb;
+        }
+
+        .option-item.selected {
+            font-weight: bold;
+        }
+
+        /* Feedback Styles */
+        .feedback {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 6px;
+            display: none;
+        }
+
+        .feedback.correct {
+            background-color: #d4efdf;
+            border-left: 5px solid var(--correct-color);
+            color: #145a32;
+        }
+
+        .feedback.incorrect {
+            background-color: #fadbd8;
+            border-left: 5px solid var(--incorrect-color);
+            color: #7b241c;
+        }
+
+        .explanation {
+            margin-top: 10px;
+            font-size: 0.95em;
+        }
+
+        .explanation strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .source-tag {
+            font-size: 0.75em;
+            color: #888;
+            margin-left: 5px;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Anatomy & Physiology Exam</h1>
+        <p class="citation-note">Based on Solon Middle School Anatomy Key 2022 </p>
+    </header>
+
+    <div id="quiz-container">
+        </div>
+
+</div>
+
+<script>
+    const questions = [
+        {
+            id: 1,
+            text: "A 16-year-old patient received a stab wound, and axons of the general somatic efferent (GSE) neurons to the shoulder muscles were severed. The damaged axons: ",
+            options: [
+                "Would carry impulses toward the cell bodies",
+                "Would carry impulses away from the cell bodies",
+                "Would carry pain impulses",
+                "Are several in numbers for multipolar neurons",
+                "Are found primarily in the gray matter"
+            ],
+            correctIndex: 1,
+            explanation: "GSE (General Somatic Efferent) neurons are motor neurons. Efferent fibers carry impulses <strong>away</strong> from the cell bodies (in the CNS) toward the effector organs (muscles) . Since they are severed, they <em>would have</em> carried impulses away. "
+        },
+        {
+            id: 2,
+            text: "A 16-year-old patient received a laceration of the posterior intercostal nerves by a penetrated knife blade. A pathologist obtained needle biopsy tissues and observed numerous degenerated cell bodies of the unipolar or pseudounipolar neurons. Which of the following structures would most likely provide the abnormal cell morphology? ",
+            options: [
+                "Ventral horn of the spinal cord",
+                "Lateral horn of the spinal cord",
+                "Dorsal horn of the spinal cord",
+                "Dorsal root ganglion",
+                "Sympathetic chain ganglion"
+            ],
+            correctIndex: 3,
+            explanation: "Unipolar (or pseudounipolar) neurons are sensory neurons located in the <strong>Dorsal Root Ganglion</strong> . The ventral and lateral horns contain multipolar motor/autonomic neurons."
+        },
+        {
+            id: 3,
+            text: "A 19-year-old college student came to his doctor's office for a neurologic examination. His physician told him that normally synapses are absent in or on which of the following structures? ",
+            options: [
+                "Anterior horn of the spinal cord",
+                "Dorsal root ganglia",
+                "Sympathetic chain ganglia",
+                "Dendrites",
+                "Cell bodies"
+            ],
+            correctIndex: 1,
+            explanation: "<strong>Dorsal root ganglia</strong> contain the cell bodies of sensory neurons. No synapses occur within these ganglia; the synapse occurs later in the dorsal horn of the spinal cord or brainstem ."
+        },
+        {
+            id: 4,
+            text: "A 27-year-old woman involved in a car accident is brought into the emergency department. Her magnetic resonance imaging reveals that she has a laceration of the spinal cord at the L4 spinal cord level. Which of the following structures would you expect to be intact? ",
+            options: [
+                "Dorsal horn",
+                "Lateral horn",
+                "Ventral horn",
+                "Gray matter",
+                "White matter"
+            ],
+            correctIndex: 1,
+            explanation: "The <strong>Lateral horn</strong> contains sympathetic preganglionic neurons and is only found in the spinal cord segments T1 through L2. It is structurally absent at the L4 level, so technically, the lateral horn implies a structure that isn't there to be damaged (or the question implies checking for anatomical knowledge of cord levels) . All other structures listed exist at L4."
+        },
+        {
+            id: 5,
+            text: "A patient presents with a loss of sensation to the skin over the shoulder. Injury to which of the following nerve cells would most likely affect the conduction of sensory information to the central nervous system? ",
+            options: [
+                "Multipolar neurons",
+                "Bipolar neurons",
+                "Unipolar or pseudounipolar neurons",
+                "Neurons in the ventral horn",
+                "Neurons in sympathetic chain ganglia"
+            ],
+            correctIndex: 2,
+            explanation: "Sensory neurons (afferent) that conduct sensation from the skin to the CNS are structurally <strong>unipolar or pseudounipolar neurons</strong> located in the dorsal root ganglia ."
+        },
+        {
+            id: 6,
+            text: "A 29-year-old woman with abdominal pain was admitted to a local hospital, and examination shows that a retroperitoneal infection is affecting a purely endocrine gland. Which of the following structures is infected? ",
+            options: [
+                "Ovary",
+                "Suprarenal gland",
+                "Pancreas",
+                "Liver",
+                "Stomach"
+            ],
+            correctIndex: 1,
+            explanation: "The <strong>Suprarenal (Adrenal) gland</strong> is retroperitoneal and is a purely endocrine gland . The pancreas is retroperitoneal but has both exocrine and endocrine functions. "
+        },
+        {
+            id: 7,
+            text: "A 36-year-old woman received a first degree burn on her neck, arm, and forearm from a house fire. Which of the following skin structures or functions is most likely damaged or impaired? ",
+            options: [
+                "general somatic efferent nerves",
+                "Parasympathetic general visceral efferent nerves",
+                "Trophic hormone production",
+                "Exocrine gland secretion",
+                "Vitamin A production"
+            ],
+            correctIndex: 3,
+            explanation: "Skin contains sweat glands and sebaceous glands, which are <strong>exocrine glands</strong>. A burn would damage these . The skin produces Vitamin D, not A."
+        },
+        {
+            id: 8,
+            text: "During the upstroke of the nerve action potential: ",
+            options: [
+                "there is net outward current and the cell interior becomes more negative",
+                "there is net outward current and the cell interior becomes less negative",
+                "there is net inward current and the cell interior becomes more negative",
+                "there is net inward current and the cell interior becomes less negative"
+            ],
+            correctIndex: 3,
+            explanation: "During the upstroke (depolarization), Na+ channels open allowing a <strong>net inward current</strong> of Na+, causing the cell interior to become positive (or <strong>less negative</strong>) . "
+        },
+        {
+            id: 9,
+            text: "The correct temporal sequence for events at the neuromuscular junction is: ",
+            options: [
+                "action potential in the motor nerve; depolarization of the muscle end plate; uptake of Ca2+ into the presynaptic nerve terminal",
+                "uptake of Ca2+ into the presynaptic terminal; release of acetylcholine (ACh); depolarization of the muscle end plate",
+                "release of ACh; action potential in the motor nerve; action potential in the muscle",
+                "uptake of Ca2+ into the motor end plate; action potential in the motor end plate; action potential in the muscle",
+                "release of ACh; action potential in the muscle end plate; action potential in the muscle"
+            ],
+            correctIndex: 4,
+            explanation: "The sequence is: AP in nerve -> Ca2+ uptake -> <strong>Release of ACh</strong> -> Binding to receptors -> Depolarization (EPP/Action potential) in <strong>muscle end plate</strong> -> <strong>Action potential in the muscle</strong> fiber ."
+        },
+        {
+            id: 10,
+            text: "The velocity of conduction of action potentials along a nerve will be increased by: ",
+            options: [
+                "stimulating the Na+ K+ pump",
+                "inhibiting the Na+-K+ pump",
+                "decreasing the diameter of the nerve",
+                "myelinating the nerve",
+                "lengthening the nerve fiber"
+            ],
+            correctIndex: 3,
+            explanation: "Conduction velocity is increased by increasing nerve diameter and by <strong>myelinating the nerve</strong> (saltatory conduction) ."
+        },
+        {
+            id: 11,
+            text: "A newly developed local anesthetic blocks Na+ channels in nerves. Which of the following effects on the action potential would it be expected to produce? ",
+            options: [
+                "Decrease the rate of rise of the upstroke of the action potential",
+                "Shorten the absolute refractory period",
+                "Abolish the hyperpolarizing after-potential",
+                "Increase the Na+ equilibrium potential",
+                "Decrease the Na+ equilibrium potential"
+            ],
+            correctIndex: 0,
+            explanation: "Blocking Na+ channels prevents the influx of Sodium required for depolarization, thereby <strong>decreasing the rate of rise of the upstroke</strong> of the action potential ."
+        },
+        {
+            id: 12,
+            text: "At the muscle end plate, acetylcholine (ACh) causes the opening of: ",
+            options: [
+                "Na+ channels and depolarization toward the Na+ equilibrium potential",
+                "K+ channels and depolarization toward the K+ equilibrium potential",
+                "Ca2+ channels and depolarization toward the Ca2+ equilibrium potential",
+                "Na+ and K+ channels and depolarization to a value halfway between the Na+ and K+ equilibrium potentials",
+                "Na+ and K+ channels and hyperpolarization to a value halfway between the Na+ and K+ equilibrium potentials"
+            ],
+            correctIndex: 3,
+            explanation: "Nicotinic ACh receptors are non-selective cation channels. They open for both <strong>Na+ and K+</strong>, driving the membrane potential to a value roughly <strong>halfway between</strong> their equilibrium potentials (~0 mV) ."
+        },
+        {
+            id: 13,
+            text: "An inhibitory postsynaptic potential (IPSP): ",
+            options: [
+                "depolarizes the postsynaptic membrane by opening Na+ channels",
+                "depolarizes the postsynaptic membrane by opening K+ channels",
+                "hyperpolarizes the postsynaptic membrane by opening Ca2+ channels",
+                "hyperpolarizes the postsynaptic membrane by opening Cl- channels"
+            ],
+            correctIndex: 3,
+            explanation: "An IPSP <strong>hyperpolarizes</strong> the membrane, moving it further from threshold, often by opening <strong>Cl- channels</strong> (allowing Cl- influx) or K+ channels (allowing K+ efflux) ."
+        },
+        {
+            id: 14,
+            text: "Which of the following is an inhibitory neurotransmitter in the central nervous system (CNS)? ",
+            options: [
+                "Norepinephrine",
+                "Glutamate",
+                "y-Aminobutyric acid (GABA)",
+                "Serotonin",
+                "Histamine"
+            ],
+            correctIndex: 2,
+            explanation: "<strong>GABA</strong> (Gamma-Aminobutyric acid) and Glycine are the primary inhibitory neurotransmitters in the CNS . Glutamate is the primary excitatory neurotransmitter."
+        },
+        {
+            id: 15,
+            text: "Degeneration of dopaminergic neurons has been implicated in: ",
+            options: [
+                "schizophrenia",
+                "Parkinson's disease",
+                "myasthenia gravis",
+                "curare poisoning"
+            ],
+            correctIndex: 1,
+            explanation: "<strong>Parkinson's disease</strong> is characterized by the degeneration of dopaminergic neurons in the substantia nigra ."
+        },
+        {
+            id: 16,
+            text: "A 41-year-old woman has hypocalcemia, hyperphosphatemia, and decreased urinary phosphate excretion. Injection of parathyroid hormone (PTH) causes an increase in urinary cyclic adenosine monophosphate (cAMP). The most likely diagnosis is: ",
+            options: [
+                "primary hyperparathyroidism",
+                "vitamin D intoxication",
+                "vitamin D deficiency",
+                "hypoparathyroidism after thyroid surgery",
+                "pseudohypoparathyroidism"
+            ],
+            correctIndex: 3,
+            explanation: "The patient has low calcium and high phosphate, indicating low PTH effect. Since injecting PTH <em>increases</em> cAMP, the kidneys are capable of responding (ruling out pseudohypoparathyroidism). This suggests a lack of endogenous PTH, commonly caused by <strong>hypoparathyroidism after thyroid surgery</strong> (accidental removal of parathyroids) ."
+        },
+        {
+            id: 17,
+            text: "Which of the following hormones acts on its target tissues by a steroid hormone mechanism of action? ",
+            options: [
+                "Thyroid hormone",
+                "Parathyroid hormone (PTH)",
+                "Antidiuretic hormone (ADH) on the collecting duct",
+                "B1 adrenergic agonists",
+                "Glucagon"
+            ],
+            correctIndex: 0,
+            explanation: "<strong>Thyroid hormones</strong> (T3/T4) are amines but they are lipophilic and act via nuclear receptors, similar to the <strong>steroid hormone mechanism</strong> . The others listed act via cell surface receptors (often GPCRs)."
+        },
+        {
+            id: 18,
+            text: "A 38-year-old man who has galactorrhea is found to have a prolactinoma. His physician treats him with bromocriptine, which eliminates the galactorrhea. The basis for the therapeutic action of bromocriptine is that it: ",
+            options: [
+                "antagonizes the action of prolactin on the breast",
+                "enhances the action of prolactin on the breast",
+                "inhibits prolactin release from the anterior pituitary",
+                "inhibits prolactin release from the hypothalamus",
+                "enhances the action of dopamine on the anterior pituitary"
+            ],
+            correctIndex: 4,
+            explanation: "Bromocriptine is a dopamine agonist. Dopamine (PIH) inhibits Prolactin secretion. Therefore, bromocriptine <strong>enhances the action of dopamine</strong> (or mimics it) to inhibit prolactin release ."
+        },
+        {
+            id: 19,
+            text: "When compared with the cones of the retina, the rods: ",
+            options: [
+                "are more sensitive to low-intensity light",
+                "adapt to darkness before the cones",
+                "are most highly concentrated on the fovea",
+                "are primarily involved in color vision"
+            ],
+            correctIndex: 0,
+            explanation: "Rods are specialized for scotopic (night) vision and <strong>are more sensitive to low-intensity light</strong> than cones . Cones are for color and are concentrated in the fovea."
+        },
+        {
+            id: 20,
+            text: "Which of the following statements best describes the basilar membrane of the organ of Corti? ",
+            options: [
+                "The apex responds better to low frequencies than the base does",
+                "The base is wider than the apex",
+                "The base is more compliant than the apex",
+                "High frequencies produce maximal displacement of the basilar membrane near the helicotrema",
+                "The apex is relatively stiff compared to the base"
+            ],
+            correctIndex: 0,
+            explanation: "The basilar membrane is narrow and stiff at the base (high frequency) and wide and floppy at the apex (low frequency). Thus, <strong>the apex responds better to low frequencies</strong> . "
+        },
+        {
+            id: 21,
+            text: "Which of the following is a feature of the sympathetic, but not the parasympathetic, nervous system? ",
+            options: [
+                "Ganglia located in the effector organs",
+                "Long preganglionic neurons",
+                "Preganglionic neurons release norepinephrine",
+                "Preganglionic neurons release acetylcholine (ACh)",
+                "Preganglionic neurons originate in the thoracolumbar spinal cord"
+            ],
+            correctIndex: 4,
+            explanation: "The sympathetic division is anatomically defined as the <strong>thoracolumbar</strong> outflow . Parasympathetic is craniosacral."
+        },
+        {
+            id: 22,
+            text: "Cutting which structure on the left side causes total blindness in the left eye? ",
+            options: [
+                "Optic nerve",
+                "Optic chiasm",
+                "Optic tract",
+                "Geniculocalcarine tract"
+            ],
+            correctIndex: 0,
+            explanation: "Cutting the <strong>Optic nerve</strong> completely disconnects the eye from the brain, causing total blindness in that specific eye ."
+        },
+        {
+            id: 23,
+            text: "Which type of cell in the visual cortex responds best to a moving bar of light? ",
+            options: [
+                "Simple",
+                "Complex",
+                "Hypercomplex",
+                "Bipolar",
+                "Ganglion"
+            ],
+            correctIndex: 1,
+            explanation: "<strong>Complex</strong> cells in the visual cortex respond best to moving bars of light with specific orientation ."
+        },
+        {
+            id: 24,
+            text: "Which of the following parts of the body has cortical motoneurons with the largest representation on the primary motor cortex (area 4)? ",
+            options: [
+                "Shoulder",
+                "Ankle",
+                "Fingers",
+                "Elbow",
+                "Knee"
+            ],
+            correctIndex: 2,
+            explanation: "According to the motor homunculus, areas requiring fine motor control have the largest representation. The <strong>fingers</strong> and hands have a very large area compared to the trunk or legs."
+        },
+        {
+            id: 25,
+            text: "Cutting which structure on the right side causes blindness in the temporal field of the left eye and the nasal field of the right eye? ",
+            options: [
+                "Optic nerve",
+                "Optic chiasm",
+                "Optic tract",
+                "Geniculocalcarine tract"
+            ],
+            correctIndex: 2,
+            explanation: "Loss of the Left Temporal field and Right Nasal field equates to a Left Homonymous Hemianopia (loss of the left half of the visual world). This is caused by a lesion in the <strong>Right Optic Tract</strong> (retro-chiasmal) . "
+        },
+        {
+            id: 26,
+            text: "A ballet dancer spins to the left. During the spin, her eyes snap quickly to the left. This fast eye movement is: ",
+            options: [
+                "nystagmus",
+                "postrotatory nystagmus",
+                "ataxia",
+                "aphasia"
+            ],
+            correctIndex: 0,
+            explanation: "The fast resetting eye movement during rotation is called <strong>nystagmus</strong>. The direction of nystagmus is defined by the fast component."
+        },
+        {
+            id: 27,
+            text: "Which of the following is a step in photoreception in the rods? ",
+            options: [
+                "Light converts all-trans rhodopsin to 11-cis rhodopsin",
+                "Metarhodopsin II activates transducin",
+                "Cyclic guanosine monophosphate (cGMP) levels increase",
+                "Rods depolarize",
+                "Release of neurotransmitter increases"
+            ],
+            correctIndex: 1,
+            explanation: "Light hits rhodopsin, creating Metarhodopsin II, which <strong>activates transducin</strong> (a G-protein) . This leads to a decrease in cGMP and hyperpolarization."
+        },
+        {
+            id: 28,
+            text: "Which of the following statements about the olfactory system is true? ",
+            options: [
+                "The receptor cells are neurons",
+                "The receptor cells are sloughed off and are not replaced",
+                "Axons of cranial nerve (CN) I are A-delta fibers",
+                "Axons from receptor cells synapse in the prepiriform cortex",
+                "Fractures of the cribriform plate can cause inability to detect ammonia"
+            ],
+            correctIndex: 0,
+            explanation: "Olfactory receptor cells are unique in that they are true <strong>neurons</strong> that can regenerate . Ammonia is detected by the Trigeminal nerve (irritant), not Olfactory."
+        },
+        {
+            id: 29,
+            text: "A lesion of the chorda tympani nerve would most likely result in: ",
+            options: [
+                "impaired olfactory function",
+                "impaired vestibular function",
+                "impaired auditory function",
+                "impaired taste function",
+                "nerve deafness"
+            ],
+            correctIndex: 3,
+            explanation: "The chorda tympani (branch of CN VII) carries taste sensation from the anterior two-thirds of the tongue. A lesion causes <strong>impaired taste function</strong>."
+        },
+        {
+            id: 30,
+            text: "Which of the following would produce maximum excitation of the hair cells in the right horizontal semicircular canal? ",
+            options: [
+                "Hyperpolarization of the hair cells",
+                "Bending the stereocilia away from the kinocilia",
+                "Rapid ascent in an elevator",
+                "Rotating the head to the right"
+            ],
+            correctIndex: 3,
+            explanation: "<strong>Rotating the head to the right</strong> causes endolymph to lag to the left, bending stereocilia toward the kinocilium in the right horizontal canal, causing depolarization (excitation) ."
+        },
+        {
+            id: 31,
+            text: "The inability to perform rapidly alternating movements (dysdiadochokinesia) is associated with lesions of the: ",
+            options: [
+                "premotor cortex",
+                "motor cortex",
+                "cerebellum",
+                "substantia nigra",
+                "medulla"
+            ],
+            correctIndex: 2,
+            explanation: "Dysdiadochokinesia is a classic sign of cerebellar dysfunction. The <strong>cerebellum</strong> coordinates the timing and sequencing of muscle contractions ."
+        },
+        {
+            id: 32,
+            text: "Complete transection of the spinal cord at the level of T1 would most likely result in: ",
+            options: [
+                "temporary loss of stretch reflexes below the lesion",
+                "temporary loss of conscious proprioception below the lesion",
+                "permanent loss of voluntary control of movement above the lesion",
+                "permanent loss of consciousness above the lesion"
+            ],
+            correctIndex: 0,
+            explanation: "Immediately following transection, 'Spinal Shock' occurs, characterized by a <strong>temporary loss of stretch reflexes below the lesion</strong>. Voluntary control is lost permanently below (not above) the lesion."
+        },
+        {
+            id: 33,
+            text: "Sensory receptor potentials: ",
+            options: [
+                "are action potentials",
+                "always bring the membrane potential of a receptor cell toward threshold",
+                "always bring the membrane potential of a receptor cell away from threshold",
+                "are graded in size, depending on stimulus intensity",
+                "are all-or-none"
+            ],
+            correctIndex: 3,
+            explanation: "Receptor potentials are graded potentials, meaning they <strong>are graded in size, depending on stimulus intensity</strong> . If they reach threshold, they trigger action potentials."
+        },
+        {
+            id: 34,
+            text: "Cutting which structure causes blindness in the temporal fields of the left and right eyes? ",
+            options: [
+                "Optic nerve",
+                "Optic chiasm",
+                "Optic tract",
+                "Geniculocalcarine tract"
+            ],
+            correctIndex: 1,
+            explanation: "Bitemporal hemianopsia (tunnel vision) is caused by a lesion at the <strong>Optic chiasm</strong> (often a pituitary tumor), disrupting the crossing nasal fibers which view the temporal fields."
+        },
+        {
+            id: 35,
+            text: "Which of the following structures has a primary function to coordinate rate, range, force, and direction of movement? ",
+            options: [
+                "Primary motor cortex",
+                "Premotor cortex and supplementary motor cortex",
+                "Prefrontal cortex",
+                "Basal ganglia",
+                "Cerebellum"
+            ],
+            correctIndex: 4,
+            explanation: "The <strong>Cerebellum</strong> is the primary center for coordination, ensuring smooth execution of rate, range, force, and direction of movement ."
+        },
+        {
+            id: 36,
+            text: "Which reflex is responsible for polysynaptic excitation of contralateral extensors? ",
+            options: [
+                "Stretch reflex (myotatic)",
+                "Golgi tendon reflex (inverse myotatic)",
+                "Flexor withdrawal reflex",
+                "Subliminal occlusion reflex"
+            ],
+            correctIndex: 2,
+            explanation: "The <strong>Flexor withdrawal reflex</strong> (crossed-extensor reflex) involves withdrawing the stimulated limb (flexion) and extending the opposite limb to maintain balance."
+        },
+        {
+            id: 37,
+            text: "Which of the following is a characteristic of nuclear bag fibers? ",
+            options: [
+                "They are one type of extrafusal muscle fiber",
+                "They detect dynamic changes in muscle length",
+                "They give rise to group Ib afferents",
+                "They are innervated by α-motoneurons"
+            ],
+            correctIndex: 1,
+            explanation: "Nuclear bag fibers are intrafusal fibers that <strong>detect dynamic changes in muscle length</strong> (rate of change) ."
+        },
+        {
+            id: 38,
+            text: "Which of the following hormones originates in the anterior pituitary? ",
+            options: [
+                "Dopamine",
+                "Growth hormone–releasing hormone (GHRH)",
+                "Somatostatin",
+                "Gonadotropin-releasing hormone (GnRH)",
+                "Thyroid-stimulating hormone (TSH)"
+            ],
+            correctIndex: 4,
+            explanation: "<strong>Thyroid-stimulating hormone (TSH)</strong> is produced by the Anterior Pituitary. The others listed (Dopamine, GHRH, Somatostatin, GnRH) are hypothalamic hormones ."
+        },
+        {
+            id: 39,
+            text: "Which of the following functions of the Sertoli cells mediates negative feedback control of follicle-stimulating hormone (FSH) secretion? ",
+            options: [
+                "Synthesis of inhibin",
+                "Synthesis of testosterone",
+                "Aromatization of testosterone",
+                "Maintenance of the blood–testes barrier"
+            ],
+            correctIndex: 0,
+            explanation: "Sertoli cells produce <strong>Inhibin</strong>, which provides negative feedback specifically to the anterior pituitary to inhibit FSH secretion ."
+        },
+        {
+            id: 40,
+            text: "Which of the following inhibits the secretion of growth hormone by the anterior pituitary? ",
+            options: [
+                "Sleep",
+                "Stress",
+                "Puberty",
+                "Somatomedins",
+                "Starvation",
+                "Hypoglycemia"
+            ],
+            correctIndex: 3,
+            explanation: "<strong>Somatomedins</strong> (like IGF-1), which are produced in response to GH, provide negative feedback to inhibit further GH secretion ."
+        },
+        {
+            id: 41,
+            text: "Selective destruction of the zona glomerulosa of the adrenal cortex would produce a deficiency of which hormone? ",
+            options: [
+                "Aldosterone",
+                "Androstenedione",
+                "Cortisol",
+                "Dehydroepiandrosterone",
+                "Testosterone"
+            ],
+            correctIndex: 0,
+            explanation: "The Zona Glomerulosa produces mineralocorticoids, primarily <strong>Aldosterone</strong> ."
+        },
+        {
+            id: 42,
+            text: "A 46-year-old woman has hirsutism, hyperglycemia, obesity, muscle wasting, and increased circulating levels of adrenocorticotropic hormone (ACTH). The most likely cause of her symptoms is: ",
+            options: [
+                "primary adrenocortical insufficiency (Addison’s disease)",
+                "pheochromocytoma",
+                "primary overproduction of ACTH (Cushing’s disease)",
+                "treatment with exogenous glucocorticoids",
+                "hypophysectomy"
+            ],
+            correctIndex: 2,
+            explanation: "These are symptoms of Cushing's Syndrome. High ACTH indicates the problem is central (Pituitary), known as <strong>Cushing's Disease</strong> (primary overproduction of ACTH). "
+        },
+        {
+            id: 43,
+            text: "Which of the following would be expected in a patient with Graves’ disease? ",
+            options: [
+                "Cold sensitivity",
+                "Weight gain",
+                "Decreased O2 consumption",
+                "Increased triiodothyronine (T3) levels",
+                "Decreased cardiac output"
+            ],
+            correctIndex: 3,
+            explanation: "Graves' disease is hyperthyroidism. Patients have increased metabolic rate and <strong>Increased triiodothyronine (T3) levels</strong> ."
+        },
+        {
+            id: 44,
+            text: "Blood levels of which of the following substances is decreased in Graves’ disease? ",
+            options: [
+                "Triiodothyronine (T3)",
+                "Thyroxine (T4)",
+                "Diiodotyrosine (DIT)",
+                "Thyroid-stimulating hormone (TSH)",
+                "Iodide (I–)"
+            ],
+            correctIndex: 3,
+            explanation: "Due to negative feedback from high T3/T4 levels, <strong>Thyroid-stimulating hormone (TSH)</strong> levels are decreased in Graves' disease ."
+        },
+        {
+            id: 45,
+            text: "Which of the following hormones acts by an inositol 1,4,5-triphosphate (IP3)–Ca2+ mechanism of action? ",
+            options: [
+                "1,25-Dihydroxycholecalciferol",
+                "Progesterone",
+                "Insulin",
+                "Parathyroid hormone (PTH)",
+                "Gonadotropin-releasing hormone (GnRH)"
+            ],
+            correctIndex: 4,
+            explanation: "<strong>GnRH</strong> utilizes the Gq-protein coupled receptor pathway, which involves IP3 and Ca2+ release ."
+        },
+        {
+            id: 46,
+            text: "Secretion of oxytocin is increased by: ",
+            options: [
+                "milk ejection",
+                "dilation of the cervix",
+                "increased prolactin levels",
+                "increased extracellular fluid (ECF) volume",
+                "increased serum osmolarity"
+            ],
+            correctIndex: 1,
+            explanation: "Oxytocin secretion is stimulated by <strong>dilation of the cervix</strong> (Ferguson reflex) and suckling (leading to milk ejection)."
+        },
+        {
+            id: 47,
+            text: "Which of the following pancreatic secretions has a receptor with four subunits, two of which have tyrosine kinase activity? ",
+            options: [
+                "Insulin",
+                "Glucagon",
+                "Somatostatin",
+                "Pancreatic lipase"
+            ],
+            correctIndex: 0,
+            explanation: "The <strong>Insulin</strong> receptor is a tetramer with tyrosine kinase activity ."
+        },
+        {
+            id: 48,
+            text: "A 45-year-old woman is suffering from numbness over the tip of her nose. Which of the following nerves is most likely to be damaged? ",
+            options: [
+                "Ophthalmic division of the trigeminal nerve",
+                "Maxillary division of the trigeminal nerve",
+                "Mandibular division of the trigeminal nerve",
+                "Facial nerve",
+                "Auriculotemporal nerve"
+            ],
+            correctIndex: 0,
+            explanation: "The tip of the nose is innervated by the external nasal nerve, a branch of the <strong>Ophthalmic division of the trigeminal nerve (V1)</strong> ."
+        },
+        {
+            id: 49,
+            text: "A 33-year-old woman develops Bell’s palsy. She must be cautious because this can result in corneal inflammation and subsequent ulceration. This symptom results from which of the following conditions? ",
+            options: [
+                "Sensory loss of the cornea and conjunctiva",
+                "Lack of secretion of the parotid gland",
+                "Absence of the corneal blink reflex",
+                "Absence of sweating on the face",
+                "Inability to constrict the pupil"
+            ],
+            correctIndex: 2,
+            explanation: "Bell's Palsy (Facial nerve paralysis) paralyzes the orbicularis oculi, leading to an <strong>absence of the corneal blink reflex</strong>, which causes the eye to dry out and ulcerate ."
+        },
+        {
+            id: 50,
+            text: "A 34-year-old man in a bar fight suffers a knife wound that severs the abducens nerve proximal to its entrance into the orbit. Which of the following conditions results from this injury? ",
+            options: [
+                "Ptosis of the upper eyelid",
+                "Loss of the ability to dilate the pupil",
+                "External strabismus (lateral deviation)",
+                "Loss of visual accommodation",
+                "Internal strabismus (medial deviation)"
+            ],
+            correctIndex: 4,
+            explanation: "The Abducens nerve (VI) innervates the Lateral Rectus muscle. Paralysis causes the eye to be pulled medially by the unopposed Medial Rectus, resulting in <strong>Internal strabismus</strong> ."
+        },
+        {
+            id: 51,
+            text: "A 24-year-old man falls from his motorcycle and lands in a creek. Death may result from bilateral laceration of which of the following nerves? ",
+            options: [
+                "Trigeminal nerve",
+                "Facial nerve",
+                "Vagus nerve",
+                "Spinal accessory nerve",
+                "Hypoglossal nerve"
+            ],
+            correctIndex: 2,
+            explanation: "The <strong>Vagus nerve</strong> (CN X) provides parasympathetic control to the heart and lungs. Bilateral loss can be fatal."
+        },
+        {
+            id: 52,
+            text: "A 25-year-old man is involved in an automobile accident and slams his head into a concrete wall of a bridge. His computed tomography (CT) scan reveals that the middle meningeal artery has ruptured but the meninges remain intact. Blood leaking from this artery enters which of the following spaces? ",
+            options: [
+                "Subarachnoid space",
+                "Subdural space",
+                "Epidural space",
+                "Subpial space",
+                "Cranial dural sinuses"
+            ],
+            correctIndex: 2,
+            explanation: "The middle meningeal artery runs outside the dura. Rupture leads to an <strong>Epidural space</strong> hematoma . "
+        },
+        {
+            id: 53,
+            text: "Following radical resection of a primary tongue tumor, a 72-year-old patient has lost general sensation on the posterior one-third of the tongue. This is probably due to injury to branches of which of the following nerves? ",
+            options: [
+                "Trigeminal nerve",
+                "Facial nerve",
+                "Glossopharyngeal nerve",
+                "Vagus nerve",
+                "Hypoglossal nerve"
+            ],
+            correctIndex: 2,
+            explanation: "The <strong>Glossopharyngeal nerve (CN IX)</strong> provides general sensation and taste to the posterior 1/3 of the tongue ."
+        },
+        {
+            id: 54,
+            text: "After having a tonsillectomy, a 57-year-old man with a long history of chewing tobacco use is unable to detect taste on the anterior two-thirds of his tongue. Which of the following nerves has most likely been injured? ",
+            options: [
+                "Internal laryngeal nerve",
+                "Lingual nerve",
+                "Glossopharyngeal nerve",
+                "Greater palatine nerve",
+                "Chorda tympani"
+            ],
+            correctIndex: 4,
+            explanation: "The <strong>Chorda tympani</strong> (branch of Facial nerve VII) carries taste sensation from the anterior two-thirds of the tongue ."
+        },
+        {
+            id: 55,
+            text: "A 53-year-old woman is diagnosed as having a pituitary tumor. If the tumor is large enough, she could exhibit which of the following disorders? ",
+            options: [
+                "Blindness",
+                "Bitemporal (heteronymous) hemianopia",
+                "Right nasal hemianopia",
+                "Left homonymous hemianopia",
+                "Binasal hemianopia"
+            ],
+            correctIndex: 1,
+            explanation: "A pituitary tumor compresses the optic chiasm, affecting the crossing nasal fibers, causing <strong>Bitemporal (heteronymous) hemianopia</strong> (tunnel vision) ."
+        },
+        {
+            id: 56,
+            text: "A 41-year-old woman overdoses on some prescription medications that have a common side effect of autonomic nerve stimulation. Which of the following conditions or actions results from stimulation of the parasympathetic fibers to the eyeball? ",
+            options: [
+                "Enhanced vision for distant objects",
+                "Dilation of the pupil",
+                "Contraction of capillaries in the iris",
+                "Contraction of the ciliary muscle",
+                "Flattening of the lens"
+            ],
+            correctIndex: 3,
+            explanation: "Parasympathetic stimulation causes constriction of the pupil (miosis) and <strong>contraction of the ciliary muscle</strong> (accommodation for near vision) ."
+        },
+        {
+            id: 57,
+            text: "A 53-year-old woman with a severe middle ear infection comes to a hospital. On examination, a physician finds that the infection has injured the tympanic nerve. The damaged nerve: ",
+            options: [
+                "Is a branch of the facial nerve",
+                "Contains postganglionic parasympathetic fibers",
+                "Synapses with fibers in the lesser petrosal nerve",
+                "Is a branch of the glossopharyngeal nerve",
+                "Forms the tympanic plexus in the external auditory meatus"
+            ],
+            correctIndex: 3,
+            explanation: "The tympanic nerve (Jacobson's nerve) is a branch of the <strong>Glossopharyngeal nerve (IX)</strong> ."
+        },
+        {
+            id: 58,
+            text: "A 32-year-old house painter suffers from a head injury after falling off a ladder and has bleeding in his head. During intraoperative testing, the neurosurgeon notes loss of general sensation in the dura of the middle cranial fossa. Which of the following nerves has been affected? ",
+            options: [
+                "Vagus nerve",
+                "Facial nerve",
+                "Hypoglossal nerve",
+                "Trigeminal nerve",
+                "Glossopharyngeal nerve"
+            ],
+            correctIndex: 3,
+            explanation: "The dura of the middle cranial fossa is innervated by branches of the <strong>Trigeminal nerve (V)</strong> ."
+        },
+        {
+            id: 59,
+            text: "A 43-year-old man has new onset of difficulty with speaking. Examination by the ENT resident reveals problems in elevating the hyoid bone and floor of the mouth, secondary to paralysis of the posterior belly of the digastric muscle. Which of the following nerves is most likely involved? ",
+            options: [
+                "Accessory nerve",
+                "Trigeminal nerve",
+                "Ansa cervicalis",
+                "Facial nerve",
+                "Glossopharyngeal nerve"
+            ],
+            correctIndex: 3,
+            explanation: "The posterior belly of the digastric muscle is innervated by the <strong>Facial nerve (VII)</strong> ."
+        },
+        {
+            id: 60,
+            text: "The drummer of a local band presents to your clinic with hearing loss. Otoscopic examination reveals loss of contraction of the tensor tympani and the stapedius, which prevents damage to the eardrum and middle ear ossicles. These muscles are most likely controlled by which of the following nerves? ",
+            options: [
+                "Chorda tympani and tympanic nerve",
+                "Trigeminal and facial nerves",
+                "Auditory and vagus nerves",
+                "Facial and auditory nerves",
+                "Trigeminal and accessory nerves"
+            ],
+            correctIndex: 1,
+            explanation: "The Tensor Tympani is innervated by the <strong>Trigeminal (V3)</strong> and the Stapedius is innervated by the <strong>Facial (VII)</strong> nerve ."
+        },
+        {
+            id: 61,
+            text: "The pupil in the eye of a 43-year-old patient remains small even when room lighting is dim. Which of the following nerves would be injured? ",
+            options: [
+                "Trochlear nerve",
+                "Superior cervical ganglion",
+                "Oculomotor nerve",
+                "Ophthalmic nerve",
+                "Abducens nerve"
+            ],
+            correctIndex: 1,
+            explanation: "A persistently small pupil (miosis) indicates a loss of sympathetic innervation (Horner's syndrome). The sympathetics travel via the <strong>Superior cervical ganglion</strong> ."
+        },
+        {
+            id: 62,
+            text: "A pharyngeal (gag) reflex is the contraction of the pharyngeal constrictor muscles that is elicited by touching the back of a patient’s pharynx (e.g., with a tongue depressor). Afferent nerve fibers that innervated the pharyngeal mucosa are branches of which of the following nerves? ",
+            options: [
+                "Trigeminal nerve",
+                "Facial nerve",
+                "Glossopharyngeal nerve",
+                "Vagus nerve",
+                "Hypoglossal nerve"
+            ],
+            correctIndex: 2,
+            explanation: "The afferent limb of the gag reflex is carried by the <strong>Glossopharyngeal nerve (IX)</strong> . (The efferent limb is Vagus)."
+        },
+        {
+            id: 63,
+            text: "A 32-year-old woman has hoarseness in her voice, and her uvula is deviated to the left on phonation. Which of the following nerves is damaged? ",
+            options: [
+                "Right trigeminal nerve",
+                "Left trigeminal nerve",
+                "Right vagus nerve",
+                "Left vagus nerve",
+                "Left glossopharyngeal nerve"
+            ],
+            correctIndex: 2,
+            explanation: "The uvula deviates <em>away</em> from the side of the lesion (due to the unopposed pull of the intact muscle). Deviation to the left indicates a <strong>Right Vagus nerve</strong> injury (Levator veli palatini muscle)."
+        },
+        {
+            id: 64,
+            text: "Following a penetrated injury in the submandibular triangle, the tongue of a 45-year-old patient deviates to the left on protrusion. Which of the following nerves is injured? ",
+            options: [
+                "Right lingual nerve",
+                "Left lingual nerve",
+                "Right hypoglossal nerve",
+                "Left hypoglossal nerve",
+                "Left glossopharyngeal nerve"
+            ],
+            correctIndex: 3,
+            explanation: "The tongue deviates <em>toward</em> the side of the lesion ('lick your wounds') due to the unopposed action of the genioglossus on the healthy side pushing the tongue over. Deviation to the left implies a <strong>Left Hypoglossal nerve</strong> injury ."
+        },
+        {
+            id: 65,
+            text: "A 61-year-old woman is found to have ocular lymphoma invading her optic canal. Which of the following structures would most likely be damaged? ",
+            options: [
+                "Ophthalmic vein",
+                "Ophthalmic nerve",
+                "Oculomotor nerve",
+                "Trochlear nerve",
+                "Ophthalmic artery"
+            ],
+            correctIndex: 4,
+            explanation: "The optic canal contains the Optic nerve and the <strong>Ophthalmic artery</strong> ."
+        },
+        {
+            id: 66,
+            text: "A knife wound has severed the oculomotor nerve in a 45-year-old man. Which of the following conditions will occur because of this injury? ",
+            options: [
+                "Constricted pupil",
+                "Abduction of the eyeball",
+                "Complete ptosis",
+                "Impaired lacrimal secretion",
+                "Paralysis of the ciliary muscle"
+            ],
+            correctIndex: 2,
+            explanation: "The Oculomotor nerve (III) innervates the Levator Palpebrae Superioris. Injury causes <strong>Complete ptosis</strong> (drooping eyelid) . (Note: It also causes pupil dilation and paralysis of accommodation)."
+        },
+        {
+            id: 67,
+            text: "During surgery for a malignant parotid tumor in a 69-year-old woman, the main trunk of the facial nerve is lacerated. Which of the following muscles is paralyzed? ",
+            options: [
+                "Masseter muscle",
+                "Stylopharyngeus muscle",
+                "Anterior belly of the digastric muscle",
+                "Buccinator muscle",
+                "Tensor tympani"
+            ],
+            correctIndex: 3,
+            explanation: "The Facial nerve innervates muscles of facial expression, including the <strong>Buccinator muscle</strong>. The others listed are V3 (Masseter, Ant Digastric, Tensor Tympani) or IX (Stylopharyngeus) ."
+        },
+        {
+            id: 68,
+            text: "A 59-year-old stroke patient is unable to swallow because of a nerve injury. Which of the following nerves is unaffected? ",
+            options: [
+                "Hypoglossal nerve",
+                "Spinal accessory nerve",
+                "Vagus nerve",
+                "Facial nerve",
+                "Trigeminal nerve"
+            ],
+            correctIndex: 1,
+            explanation: "Swallowing involves V, VII, IX, X, and XII. The <strong>Spinal accessory nerve (XI)</strong> mainly controls head and shoulder movement (SCM, Trapezius) and is the least likely to be directly involved in the act of swallowing."
+        },
+        {
+            id: 69,
+            text: "A 60-year-old man is unable to open his eye because of a rare neuromuscular disease. Which of the following muscles would most likely be paralyzed? ",
+            options: [
+                "Orbicularis oculi",
+                "Orbicularis oris",
+                "Frontalis",
+                "Levator palpebrae superioris",
+                "Superior rectus"
+            ],
+            correctIndex: 3,
+            explanation: "The <strong>Levator palpebrae superioris</strong> is responsible for elevating the upper eyelid (opening the eye) ."
+        },
+        {
+            id: 70,
+            text: "A 51-year-old woman traveling through British Columbia can see the beautiful blue sky with white clouds but is unable to focus on her face in the mirror. Her lack of accommodation results from paralysis of which of the following muscles? ",
+            options: [
+                "Tarsal muscle",
+                "Sphincter pupillae",
+                "Dilator pupillae",
+                "Ciliary muscles",
+                "Orbitalis muscles"
+            ],
+            correctIndex: 3,
+            explanation: "Accommodation (focusing on near objects) is controlled by the <strong>Ciliary muscles</strong> ."
+        },
+        {
+            id: 71,
+            text: "There are ______ cervical vertebrae and _________ pairs of cervical nerves. ",
+            options: [
+                "7; 9",
+                "7; 8",
+                "8; 9",
+                "6; 7"
+            ],
+            correctIndex: 1,
+            explanation: "There are <strong>7</strong> cervical vertebrae but <strong>8</strong> pairs of cervical nerves ."
+        },
+        {
+            id: 72,
+            text: "Ciliated central nervous system neuroglia that line the cavities of the brain and spinal cord and play an active role in moving the cerebrospinal fluid are: ",
+            options: [
+                "ependymal cells",
+                "schwann cells",
+                "oligodendrocytes",
+                "astrocytes",
+                "microglia"
+            ],
+            correctIndex: 0,
+            explanation: "<strong>Ependymal cells</strong> are ciliated glial cells that line the ventricles and central canal, circulating CSF ."
+        },
+        {
+            id: 73,
+            text: "Which one of the following is part of the of the schwann cell (mostly cytoplasm) that is external to the myelin sheath and forms a 'neuron Husk'? ",
+            options: [
+                "Nissl substance",
+                "axolemma",
+                "neurilemma",
+                "white matter",
+                "gray matter"
+            ],
+            correctIndex: 2,
+            explanation: "The <strong>neurilemma</strong> is the outermost nucleated cytoplasmic layer of Schwann cells that surrounds the axon of the neuron."
+        }
+    ];
+
+    function renderQuiz() {
+        const quizContainer = document.getElementById('quiz-container');
+        quizContainer.innerHTML = ''; // Clear existing content
+
+        questions.forEach((q, index) => {
+            const questionCard = document.createElement('div');
+            questionCard.className = 'quiz-card';
+            
+            // Generate Options HTML
+            const optionsHtml = q.options.map((option, i) => 
+                `<li class="option-item" onclick="checkAnswer(${index}, ${i}, this)">${option}</li>`
+            ).join('');
+
+            questionCard.innerHTML = `
+                <div class="question-text">${index + 1}. ${q.text}</div>
+                <ul class="options-list" id="options-${index}">
+                    ${optionsHtml}
+                </ul>
+                <div class="feedback" id="feedback-${index}"></div>
+            `;
+            quizContainer.appendChild(questionCard);
+        });
+    }
+
+    function checkAnswer(questionIndex, selectedOptionIndex, optionElement) {
+        const question = questions[questionIndex];
+        const feedbackEl = document.getElementById(`feedback-${questionIndex}`);
+        const optionsList = document.getElementById(`options-${questionIndex}`);
+        
+        // Prevent changing answer after selection
+        if (optionsList.classList.contains('answered')) return;
+        optionsList.classList.add('answered');
+
+        // Highlight selected
+        const allOptions = optionsList.getElementsByClassName('option-item');
+        for (let opt of allOptions) {
+            opt.style.cursor = 'default';
+            opt.style.pointerEvents = 'none';
+        }
+        optionElement.classList.add('selected');
+
+        if (selectedOptionIndex === question.correctIndex) {
+            // Correct
+            optionElement.style.backgroundColor = '#d4efdf';
+            optionElement.style.borderColor = '#27ae60';
+            feedbackEl.className = 'feedback correct';
+            feedbackEl.innerHTML = `<strong>Correct!</strong> <div class="explanation">${question.explanation}</div>`;
+        } else {
+            // Incorrect
+            optionElement.style.backgroundColor = '#fadbd8';
+            optionElement.style.borderColor = '#c0392b';
+            
+            // Highlight the correct one
+            allOptions[question.correctIndex].style.backgroundColor = '#d4efdf';
+            allOptions[question.correctIndex].style.borderColor = '#27ae60';
+
+            feedbackEl.className = 'feedback incorrect';
+            feedbackEl.innerHTML = `<strong>Incorrect.</strong> The correct answer is: ${question.options[question.correctIndex]}. <div class="explanation">${question.explanation}</div>`;
+        }
+        
+        feedbackEl.style.display = 'block';
+    }
+
+    // Initialize the quiz on load
+    window.onload = renderQuiz;
+
+</script>
+
+</body>
+</html>
